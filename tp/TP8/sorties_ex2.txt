@@ -1,0 +1,67 @@
+
+> la presse 3 chauffe, 85 °C, et vibre fort depuis ce matin
+--- brut ---
+```json
+{
+  "machine": "la presse 3",
+  "symptome": "chauffe, 85 °C, et vibre fort depuis ce matin",
+  "urgence": 3,
+  "temperature_c": 85
+}
+```
+[brut] INVALIDE : json_invalid sur ()
+[nettoyé] INVALIDE : literal_error sur ('symptome',)
+
+> Compresseur C2 : bruit métallique au démarrage, rien d'urgent
+--- brut ---
+```json
+{
+  "machine": "Compresseur C2",
+  "symptom": "bruit métallique au démarrage",
+  "urgency": 1,
+  "temperature_c": null
+}
+```
+[brut] INVALIDE : json_invalid sur ()
+[nettoyé] INVALIDE : missing sur ('symptome',)
+
+> fuite d'huile sous le tour T1, la flaque grandit, j'ai arrêté la machine
+--- brut ---
+```json
+{
+  "machine": "T1",
+  "symptom": "fuite d'huile",
+  "urgency": 2,
+  "temperature_c": null
+}
+```
+[brut] INVALIDE : json_invalid sur ()
+[nettoyé] INVALIDE : missing sur ('symptome',)
+
+> convoyeur 4 à l'arrêt complet, la ligne est bloquée
+--- brut ---
+```json
+{
+  "machine": "Convoyeur 4",
+  "symptom": "Arrêt complet",
+  "urgency": 3,
+  "temperature_c": null
+}
+```
+[brut] INVALIDE : json_invalid sur ()
+[nettoyé] INVALIDE : missing sur ('symptome',)
+
+> pompe P7 un peu chaude (62 degrés) mais tourne normalement
+--- brut ---
+```json
+{
+  "machine": "Pompe P7",
+  "symptom": "chaude",
+  "urgency": 2,
+  "temperature_c": 62
+}
+```
+[brut] INVALIDE : json_invalid sur ()
+[nettoyé] INVALIDE : missing sur ('symptome',)
+
+Valides sans nettoyage : 0/5 · avec nettoyage : 0/5

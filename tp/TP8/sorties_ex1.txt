@@ -1,0 +1,10 @@
+> la presse 3 chauffe, 85 °C, et vibre fort depuis ce matin
+{"machine": "la presse 3", "symptome": "vibration", "urgence": 3, "temperature_c": 85.0}
+> Compresseur C2 : bruit métallique au démarrage, rien d'urgent
+{"machine": "Compresseur C2", "symptome": "bruit", "urgence": 1, "temperature_c": null}
+> fuite d'huile sous le tour T1, la flaque grandit, j'ai arrêté la machine
+{"machine": "T1", "symptome": "fuite", "urgence": 2, "temperature_c": null}
+> convoyeur 4 à l'arrêt complet, la ligne est bloquée
+{"machine": "Convoyeur 4", "symptome": "arret", "urgence": 3, "temperature_c": null}
+> pompe P7 un peu chaude (62 degrés) mais tourne normalement
+{"machine": "Pompe P7", "symptome": "autre", "urgence": 2, "temperature_c": 62.0}
