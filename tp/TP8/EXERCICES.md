@@ -130,6 +130,8 @@ et la consigne demande `symptomes (liste)`.
 | min_length=1 seul | … | … | … s |
 | min_length=1, max_length=3 | … | … | … s |
 
+Observé avec `max_length=3` (sorties_cr.txt) : « la presse 3 chauffe, 85 °C, et vibre fort » → `["vibration", "fuite", "fuite"]` ; « fuite d'huile sous le tour T1 » → `["fuite", "fuite", "fuite"]`. Le modèle **remplit la liste jusqu'au maximum** en répétant ou en inventant : la limite empêche la liste infinie, pas les doublons. Il faudrait ajouter `uniqueItems` au schéma (un `set` côté Pydantic, ou un validateur) et dire dans la consigne « seulement les symptômes cités ».
+
 **(a) Risque d'une liste sans limite de longueur** : le modèle peut répéter la même valeur (`["vibration", "vibration", …]`), lister tous les symptômes possibles « au cas où », ou boucler jusqu'à la limite de jetons : la réponse est plus longue, plus lente, et un incident avec 6 symptômes ne veut plus rien dire.
 
 **(c) Ce que la limite change dans le schéma envoyé à Ollama** : le champ devient

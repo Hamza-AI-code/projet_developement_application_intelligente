@@ -13,7 +13,11 @@
 Sortie de `ollama list` (les deux modèles) :
 
 ```
-⟨MESURE : bloc « ollama list » de sorties_cr.txt⟩
+NAME                    ID              SIZE      MODIFIED       
+qwen2.5:1.5b            65ec06548149    986 MB    35 minutes ago    
+qwen3-embedding:0.6b    ac6da0dfba84    639 MB    57 minutes ago    
+qwen2.5vl:7b            5ced39dfa4ba    6.0 GB    5 weeks ago       
+qwen2.5:7b              845dbda0ea48    4.7 GB    5 weeks ago
 ```
 
 Dernière ligne de `python -m pytest` avant d'écrire le moindre code :
@@ -67,7 +71,14 @@ def extraire_incident(message: str, llm: LLM) -> Incident:
 Sortie de `python -m maintai.llm "..."` pour deux messages, et le temps de réponse :
 
 ```
-⟨MESURE : bloc « Extraction » de sorties_cr.txt⟩
+> la presse 3 chauffe, 85 °C, et vibre fort depuis ce matin
+{"machine": "la presse 3", "symptomes": ["vibration", "fuite", "fuite"], "urgence": 3, "temperature_c": 85.0}
+real 1.88
+> fuite d'huile sous le tour T1, la flaque grandit, j'ai arrêté la machine
+{"machine": "T1", "symptomes": ["fuite", "fuite", "fuite"], "urgence": 2, "temperature_c": null}
+real 1.33
+
+(real = temps total de la commande, en secondes, modèle déjà chargé)
 ```
 
 Un incident **valide mais faux** que vous avez obtenu : le message, la réponse, et ce qui est faux.
@@ -75,6 +86,8 @@ Un incident **valide mais faux** que vous avez obtenu : le message, la réponse,
 Message : « fuite d'huile sous le tour T1, la flaque grandit, j'ai arrêté la machine »
 Réponse : `{"machine": "T1", "symptome": "fuite", "urgence": 2, "temperature_c": null}`
 Faux : la machine a perdu son type (« T1 » au lieu de « tour T1 »), et l'urgence vaut 2 alors que la flaque **grandit** (on attendait 3). Pydantic accepte tout : chaque valeur respecte les règles du formulaire. Le schéma garantit la **validité**, pas la **justesse**.
+
+Encore plus net avec la liste de symptômes (exercice 4) : « la presse 3 chauffe, 85 °C, et vibre fort » donne `"symptomes": ["vibration", "fuite", "fuite"]`. La surchauffe manque, une **fuite inventée** apparaît, et deux fois. Valide (1 à 3 valeurs de la liste), mais faux ; il faudrait au moins interdire les doublons (`uniqueItems`) et revoir la consigne.
 
 ## 3. Sprint 2 : chercher par le sens
 
@@ -119,18 +132,60 @@ def chercher(question: str, index: Index, embed: Embedder, k: int = 3) -> list[d
 Sorties de `python -m maintai.rag.index` et `python -m maintai.rag.evaluate` (et `-k 1`) pour vos deux tailles :
 
 ```
-⟨MESURE : blocs « Index : 30 mots » et « Index : 150 mots » de sorties_cr.txt⟩
+===== Index : 30 mots, chevauchement 8 =====
+111 morceaux de 30 mots (chevauchement 8), vecteurs de 1024 nombres, 6 s -> /Users/salma/Downloads/maintai-starter-tp8/index
+hit@3 = 0.73 (11/15 questions)
+  ratée : Le moteur de la presse est brûlant, faut-il l'arrêter ?
+  ratée : Tous les combien faut-il vidanger l'huile de la presse hydraulique ?
+  ratée : Pourquoi la presse 3 est-elle tombée en panne en 2024 ?
+  ratée : Quelle pression doit-on avoir aux prises d'air de l'atelier ?
+hit@1 = 0.53 (8/15 questions)
+  ratée : Que faire si la vibration dépasse 15 mm/s ?
+  ratée : Le moteur de la presse est brûlant, faut-il l'arrêter ?
+  ratée : Tous les combien faut-il vidanger l'huile de la presse hydraulique ?
+  ratée : Il y a une flaque d'huile sous le tour, que faire ?
+  ratée : Quelles sont les étapes pour mettre une machine en sécurité avant de la réparer ?
+  ratée : Pourquoi la presse 3 est-elle tombée en panne en 2024 ?
+  ratée : Quelle pression doit-on avoir aux prises d'air de l'atelier ?
+
+===== Index : 150 mots, chevauchement 30 =====
+22 morceaux de 150 mots (chevauchement 30), vecteurs de 1024 nombres, 4 s -> /Users/salma/Downloads/maintai-starter-tp8/index
+hit@3 = 0.87 (13/15 questions)
+  ratée : Où faut-il jeter les chiffons pleins d'huile ?
+  ratée : Quand a-t-on changé la courroie du compresseur C1 ?
+hit@1 = 0.67 (10/15 questions)
+  ratée : Le moteur de la presse est brûlant, faut-il l'arrêter ?
+  ratée : Le compresseur fait un bruit de métal quand il démarre, d'où ça vient ?
+  ratée : Que se passe-t-il si la pompe tourne sans eau ?
+  ratée : Où faut-il jeter les chiffons pleins d'huile ?
+  ratée : Quand a-t-on changé la courroie du compresseur C1 ?
+
+===== Index : 60 mots, chevauchement 15 =====
+55 morceaux de 60 mots (chevauchement 15), vecteurs de 1024 nombres, 5 s -> /Users/salma/Downloads/maintai-starter-tp8/index
+hit@3 = 0.87 (13/15 questions)
+  ratée : Le moteur de la presse est brûlant, faut-il l'arrêter ?
+  ratée : Tous les combien faut-il vidanger l'huile de la presse hydraulique ?
+hit@1 = 0.53 (8/15 questions)
+  ratée : Que faire si la vibration dépasse 15 mm/s ?
+  ratée : Le moteur de la presse est brûlant, faut-il l'arrêter ?
+  ratée : Tous les combien faut-il vidanger l'huile de la presse hydraulique ?
+  ratée : Le compresseur fait un bruit de métal quand il démarre, d'où ça vient ?
+  ratée : La bande transporteuse ne bouge plus, que vérifier en premier ?
+  ratée : Il y a une flaque d'huile sous le tour, que faire ?
+  ratée : Quelles sont les étapes pour mettre une machine en sécurité avant de la réparer ?
 ```
 
 | Taille, chevauchement | Morceaux | Durée de l'index (s) | hit@1 | hit@3 |
 |---|---|---|---|---|
-| 30, 8 | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ |
-| 150, 30 | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ |
-| 60, 15 (référence) | 55 | 7 | ⟨⟩ | ⟨⟩ |
+| 30, 8 | 111 | 6 | 0,53 (8/15) | 0,73 (11/15) |
+| 150, 30 | 22 | 4 | **0,67** (10/15) | **0,87** (13/15) |
+| 60, 15 | 55 | 5 | 0,53 (8/15) | **0,87** (13/15) |
 
 Une question ratée : quel morceau la recherche a-t-elle rendu à la place, et pourquoi selon vous ?
 
-⟨À REMPLIR avec une question « ratée » de sorties_cr.txt⟩
+« **Tous les combien faut-il vidanger l'huile de la presse hydraulique ?** » est ratée en 30 et en 60 mots, trouvée en 150.
+La réponse est dans `notice_presse_hydraulique.md`, mais en 60 mots le morceau qui la contient commence au milieu de la liste d'entretien : « niveau d'huile au voyant. - Chaque mois : nettoyage du filtre de retour […] - Toutes les 4 000 heures : vidange complète de l'huile […] ». Il ne contient ni « presse » ni « hydraulique » : le découpage a coupé le titre (« Notice : presse hydraulique PH-200 ») du morceau. Pour la recherche, ce passage d'entretien ressemble à ceux des autres notices (pompe, compresseur, tour), qui remontent à sa place. En 150 mots, le morceau commence par le titre : la machine est nommée, il est trouvé. C'est l'idée de l'exercice 5 (le titre dans chaque morceau).
+Autre ratée instructive : « Le moteur de la presse est **brûlant**, faut-il l'arrêter ? » (ratée en 30 et 60, et en hit@1 à 150). `procedure_surchauffe.md` parle de « température excessive » et de « 85 °C », jamais de « brûlant » ni de « presse » : le sens doit faire tout le travail, et un petit modèle d'embedding n'y suffit pas toujours.
 
 ## 4. Décision : l'ADR 007 « taille des morceaux »
 
@@ -154,8 +209,8 @@ Voir `docs/adr/007-taille-des-morceaux.md`, rempli avec nos mesures.
 
 Branche, commits, lien de la pull request, état de la CI (verte ?) :
 
-Branche `exos` · commits :
-⟨coller la sortie de git log --oneline⟩
+Dépôt du groupe : `Hamza-AI-code/projet_developement_application_intelligente`, dossier `tp/TP8`, branche `tp8`.
+Travail local sur la branche `exos` : commits « Sprint 1 : Incident + extraire_incident », « Sprint 2 : decouper + chercher », puis exercices de la séance 10.
 Pull request : ⟨lien⟩ · CI : ⟨verte / rouge⟩
 
 ## 7. Ce qui reste flou
