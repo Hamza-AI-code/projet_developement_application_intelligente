@@ -1,0 +1,15 @@
+Starter — 8 failed, 42 passed, 4 warnings in 10.41s
+Sprint 1 — 5 failed, 45 passed, 4 warnings in 10.46s
+Sprint 2 — 50 passed, 4 warnings in 10.60s
+Exercices — 52 passed, 4 warnings in 12.20s
+Dockerfile en panne — 52 passed, 4 warnings in 10.21s
+
+Tests rouges du sprint 1
+FAILED tests/test_monitoring.py::test_each_request_is_logged_with_its_status_and_duration
+FAILED tests/test_monitoring.py::test_stats_count_requests_and_server_errors
+FAILED tests/test_monitoring.py::test_each_prediction_is_written_to_the_log
+FAILED tests/test_monitoring.py::test_hotter_machines_drift_on_temperature_only
+FAILED tests/test_monitoring.py::test_drift_command_exit_code - assert 0 == 1
+
+Ruff
+All checks passed!

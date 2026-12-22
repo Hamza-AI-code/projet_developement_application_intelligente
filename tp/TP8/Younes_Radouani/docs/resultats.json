@@ -1,0 +1,56 @@
+{
+  "modele": "TF-IDF caractères 3–5",
+  "questions": 15,
+  "30/10": {
+    "morceaux": 120,
+    "hit@1": {
+      "score": 0.2666666666666667,
+      "echecs": [
+        "Que faire si la vibration dépasse 15 mm/s ?",
+        "Le moteur de la presse est brûlant, faut-il l'arrêter ?",
+        "Tous les combien faut-il vidanger l'huile de la presse hydraulique ?",
+        "Le compresseur fait un bruit de métal quand il démarre, d'où ça vient ?",
+        "La bande transporteuse ne bouge plus, que vérifier en premier ?",
+        "Il y a une flaque d'huile sous le tour, que faire ?",
+        "Quelles sont les étapes pour mettre une machine en sécurité avant de la réparer ?",
+        "Pourquoi la presse 3 est-elle tombée en panne en 2024 ?",
+        "Combien de temps faut-il pour recharger un chariot élévateur ?",
+        "Quand a-t-on changé la courroie du compresseur C1 ?",
+        "Quelle intervention a été faite sur la pompe P4 ?"
+      ]
+    },
+    "hit@3": {
+      "score": 0.5333333333333333,
+      "echecs": [
+        "Que faire si la vibration dépasse 15 mm/s ?",
+        "Le moteur de la presse est brûlant, faut-il l'arrêter ?",
+        "Tous les combien faut-il vidanger l'huile de la presse hydraulique ?",
+        "Le compresseur fait un bruit de métal quand il démarre, d'où ça vient ?",
+        "Quelles sont les étapes pour mettre une machine en sécurité avant de la réparer ?",
+        "Pourquoi la presse 3 est-elle tombée en panne en 2024 ?",
+        "Quelle intervention a été faite sur la pompe P4 ?"
+      ]
+    }
+  },
+  "150/30": {
+    "morceaux": 22,
+    "hit@1": {
+      "score": 0.6666666666666667,
+      "echecs": [
+        "Le moteur de la presse est brûlant, faut-il l'arrêter ?",
+        "Quelles sont les étapes pour mettre une machine en sécurité avant de la réparer ?",
+        "Pourquoi la presse 3 est-elle tombée en panne en 2024 ?",
+        "Quand a-t-on changé la courroie du compresseur C1 ?",
+        "Quelle intervention a été faite sur la pompe P4 ?"
+      ]
+    },
+    "hit@3": {
+      "score": 0.8,
+      "echecs": [
+        "Le moteur de la presse est brûlant, faut-il l'arrêter ?",
+        "Quelles sont les étapes pour mettre une machine en sécurité avant de la réparer ?",
+        "Quelle intervention a été faite sur la pompe P4 ?"
+      ]
+    }
+  }
+}
