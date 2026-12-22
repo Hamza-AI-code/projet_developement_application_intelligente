@@ -1,0 +1,26 @@
+# MaintAI
+
+Application de prédiction de panne à partir de relevés de capteurs, construite pas à pas pendant le cours « Développement et déploiement d'applications intelligentes ».
+
+Les données fournies sont synthétiques : `python -m maintai.dataset` les génère. Elles se remplacent par des données réelles qui gardent les mêmes colonnes.
+
+## Installation
+
+```bash
+python -m venv .venv
+# Windows (PowerShell) :
+.venv\Scripts\Activate.ps1
+# Linux / macOS :
+source .venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+## Données et entraînement
+
+```bash
+python -m maintai.dataset      # écrit data/sensors.csv
+python -m maintai.train        # écrit models/model.joblib, model_info.json, metrics.json
+pytest                          # lance tous les tests
+```
+
