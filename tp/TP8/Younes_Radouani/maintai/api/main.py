@@ -4,6 +4,7 @@ Lancement : uvicorn maintai.api.main:app --reload
 """
 import time
 from contextlib import asynccontextmanager
+from typing import Annotated
 
 import httpx
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
@@ -13,7 +14,7 @@ from maintai import __version__
 from maintai.api.schemas import HealthOut, MessageIn, PredictionOut, SensorReading
 from maintai.api.security import require_api_key
 from maintai.config import get_settings
-from maintai.llm import Incident, extraire_incident, ollama_incident
+from maintai.llm import LLM, Incident, extraire_incident, ollama_incident
 from maintai.monitoring import RequestStats, log_prediction, logger
 from maintai.predict import Predictor
 
@@ -95,7 +96,7 @@ def get_llm_incident():
 
 
 @router.post("/incident", response_model=Incident)
-def incident(body: MessageIn, llm=Depends(get_llm_incident)):
+def incident(body: MessageIn, llm: Annotated[LLM, Depends(get_llm_incident)]):
     """Extrait un incident après authentification, avec une seule relance."""
     try:
         return extraire_incident(body.message, llm)
